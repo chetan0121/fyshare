@@ -2,7 +2,6 @@ from pathlib import Path
 import re
 import time
 from http.server import SimpleHTTPRequestHandler as ReqHandler
-from typing import Optional, Union
 from urllib.parse import unquote, urlparse
 from ..state import ServerState, FileState
 from ..utils import helper
@@ -10,7 +9,7 @@ from ..utils import helper
 class SecurityMixin(ReqHandler):
     """Security and path-safety helpers shared by request handlers."""
 
-    def get_session_token(self) -> Optional[str]:
+    def get_session_token(self) -> str | None:
         """Extract session token from request cookies.
         
         Returns:
@@ -68,7 +67,7 @@ class SecurityMixin(ReqHandler):
         
         return True
 
-    def translate_path(self, path: Union[str,Path], base_dir: Union[str,Path] = None) -> Path:
+    def translate_path(self, path: str | Path, base_dir: str | Path | None = None) -> Path:
         """Resolve a URL path under a base directory and contain traversal.
 
         Args:

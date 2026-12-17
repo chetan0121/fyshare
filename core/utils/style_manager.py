@@ -1,6 +1,6 @@
 import re
 import sys
-from typing import Final, Union, Optional
+from typing import Final
 
 from . import helper
 
@@ -80,7 +80,7 @@ class Style:
     )
 
     @staticmethod
-    def _to_escape(codes: Optional[list[int]]) -> str:
+    def _to_escape(codes: list[int] | None) -> str:
         """Convert a list of ANSI codes to an escape sequence string.
         
         Args:
@@ -94,7 +94,7 @@ class Style:
         return f"{Style.ESC}{';'.join(str(c) for c in codes)}m"
     
     @staticmethod
-    def _resolve(codes: Union[list, tuple, set]) -> Optional[list[int]]:
+    def _resolve(codes: list | tuple | set) -> list[int] | None:
         """Resolve and classify ANSI codes into colors, backgrounds, and styles.
         
         Applies brightness transformations (adding 60 to color codes) when

@@ -1,13 +1,13 @@
 import json
 import os
-from typing import Callable, Optional, Union
+from collections.abc import Callable
 from pathlib import Path
 
 class UtilityError(Exception):
     """Exception raised for utility function errors."""
     pass
 
-def refine_path(path: Union[str, Path], resolve: bool = True) -> Path:
+def refine_path(path: str | Path, resolve: bool = True) -> Path:
     """Normalize and optionally resolve a path string.
     
     Args:
@@ -34,7 +34,7 @@ def refine_path(path: Union[str, Path], resolve: bool = True) -> Path:
 
     return final_path    
 
-def try_parse_int(txt: str) -> Optional[int]:
+def try_parse_int(txt: str) -> int | None:
     """Attempt to parse a string as an integer.
     
     Args:
@@ -49,7 +49,7 @@ def try_parse_int(txt: str) -> Optional[int]:
     except (TypeError, ValueError):
         return None
 
-def is_valid_dir(path: Union[str, Path]) -> None:
+def is_valid_dir(path: str | Path) -> None:
     """Validate that a path is an existing, readable directory.
     
     Args:
@@ -82,7 +82,7 @@ def is_valid_dir(path: Union[str, Path]) -> None:
     if not os.access(p, os.R_OK):
         raise UtilityError(f"No read permission for directory '{path}'")
 
-def get_json(path: Union[Path, str]) -> dict:
+def get_json(path: Path | str) -> dict:
     """Load and parse a JSON file.
     
     Args:
@@ -111,7 +111,7 @@ def get_json(path: Union[Path, str]) -> dict:
     return config
 
 # Update json file with func as provided
-def update_json(path: Union[str, Path], update_func: Callable[[dict], None]) -> None:
+def update_json(path: str | Path, update_func: Callable[[dict], None]) -> None:
     """Atomically update a JSON file using a callback function.
     
     Reads the JSON file, passes the parsed data to the callback for modification,
@@ -159,7 +159,7 @@ def update_json(path: Union[str, Path], update_func: Callable[[dict], None]) -> 
                 pass
         raise
 
-def copy_file(source: Union[str, Path], destination: Union[str, Path]) -> None:
+def copy_file(source: str | Path, destination: str | Path) -> None:
     """Copy a file from source to destination.
     
     Creates the destination directory if needed. If destination is a directory,

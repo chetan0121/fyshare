@@ -8,7 +8,6 @@ Handles initialization of:
 """
 
 from pathlib import Path
-from typing import Union
 
 from ..utils import helper
 from ..utils import style_manager as S
@@ -118,14 +117,15 @@ class FileState:
         except ValueError:
             raise StateError("Invalid input. option must be a number.")
         
-        if opt == 1:
-            path_str = str(default_path)
-        elif opt == 2:
-            path_str = home_dir
-        elif opt == 3:
-            path_str = input("\nEnter new path: ")
-        else:
-            raise StateError(f"Invalid option. Choose 1, 2, or 3.")
+        match opt:
+            case 1:
+                path_str = str(default_path)
+            case 2:
+                path_str = home_dir
+            case 3:
+                path_str = input("\nEnter new path: ")
+            case _:
+                raise StateError("Invalid option. Choose 1, 2, or 3.")
         
         # Validate path is directory
         path = helper.refine_path(path_str)
@@ -156,7 +156,7 @@ class FileState:
         helper.update_json(FileState.config_path, update_root_dir)
 
     @staticmethod
-    def set_templates(path: Union[str, Path]) -> None:
+    def set_templates(path: str | Path) -> None:
         """Load and cache HTML templates with dynamic content.
         
         Loads login.html and fyshare.html from the specified directory,
@@ -203,7 +203,7 @@ class FileState:
         FileState.LOGIN_HTML = login_html.replace('{{options}}', options_html)
 
     @staticmethod
-    def setup_static_dir(path: Union[str, Path]) -> None:
+    def setup_static_dir(path: str | Path) -> None:
         """Set and validate the static assets directory.
         
         Args:

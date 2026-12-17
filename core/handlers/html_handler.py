@@ -1,7 +1,6 @@
 from html import escape
 from urllib.parse import quote
 from pathlib import Path
-from typing import Optional, Union
 
 from ..state import FileState
 
@@ -133,7 +132,7 @@ class HTMLHandler():
         return sep.join(breadcrumbs)
     
     @staticmethod
-    def get_file_icon(file_name: Union[str, Path]) -> str:
+    def get_file_icon(file_name: str | Path) -> str:
         """Get emoji icon based on file type or if directory.
         
         Args:
@@ -194,7 +193,7 @@ class HTMLHandler():
             return "N/A"
 
     @staticmethod
-    def get_login_html(msg: Optional[str] = None):
+    def get_login_html(msg: str | None = None):
         """Return the cached login template with the message placeholder filled."""
         html = FileState.LOGIN_HTML
         html = html.replace('{{message}}', msg or '')

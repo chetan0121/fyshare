@@ -1,6 +1,6 @@
 import mimetypes
 from pathlib import Path
-from typing import Optional, Union, Sequence
+from collections.abc import Sequence
 from http import HTTPStatus
 
 from ..handlers.html_handler import HTMLHandler
@@ -24,8 +24,8 @@ class ResponseHandler:
     def send_extra_headers(
         handler: SecurityMixin,
         status: int = HTTPStatus.OK, 
-        msg: Optional[str] = None,
-        headers: Optional[Sequence[tuple[str, str]]] = None,
+        msg: str | None = None,
+        headers: Sequence[tuple[str, str]] | None = None,
         send_security_headers = True
     ) -> None:
         """Send response status and headers, then terminate header section.
@@ -56,7 +56,7 @@ class ResponseHandler:
         handler: SecurityMixin, 
         status: int = HTTPStatus.FOUND, 
         location: str = '/', 
-        cookie: Optional[str] = None
+        cookie: str | None = None
     ) -> None:
         """Send a redirect to `location`. Optionally include a cookie header.
 
@@ -83,12 +83,12 @@ class ResponseHandler:
         )
         
     @staticmethod
-    def redirect_home(handler: SecurityMixin, cookie: Optional[str] = None) -> None:
+    def redirect_home(handler: SecurityMixin, cookie: str | None = None) -> None:
         """Redirect to root ('/'). Optionally set a cookie."""
         ResponseHandler.redirect_to(handler, cookie=cookie)
         
     @staticmethod
-    def send_login_page(handler: SecurityMixin, message: Optional[str] = None) -> None:
+    def send_login_page(handler: SecurityMixin, message: str | None = None) -> None:
         """Render and send the login page HTML (text/html)."""
         try:
             html = HTMLHandler.get_login_html(message)
@@ -115,12 +115,12 @@ class ResponseHandler:
     def send_http_response(
         handler: SecurityMixin,
         status: int = HTTPStatus.OK,
-        message: Optional[str] = None,
+        message: str | None = None,
         content_type: str = "text/plain",
-        content: Optional[Union[str, bytes]] = None,
-        file_path: Optional[Union[str, Path]] = None,
+        content: str | bytes | None = None,
+        file_path: str | Path | None = None,
         chunk_size: float = 64.0,
-        extra_headers: Optional[Sequence[tuple[str, str]]] = None,
+        extra_headers: Sequence[tuple[str, str]] | None = None,
         logging: bool = False
     ) -> None:
         """Send an HTTP response from in-memory content or a file path.

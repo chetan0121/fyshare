@@ -3,7 +3,6 @@
 import threading
 import socket
 import time
-from typing import Optional
 from http.server import ThreadingHTTPServer
 
 from ..utils import helper, logger
@@ -20,7 +19,7 @@ class ServerState:
     """
 
     # Server
-    server: Optional[ThreadingHTTPServer] = None
+    server: ThreadingHTTPServer | None = None
     is_running = False
 
     # Credentials
@@ -28,13 +27,13 @@ class ServerState:
     credentials_lock: threading.Lock
 
     # Manager
-    session_manager: Optional[SessionManager] = None
+    session_manager: SessionManager | None = None
 
     # States of server
     port: int
     local_ip: str
     global_attempts: int = 0
-    last_credential_update_ts: Optional[float] = None
+    last_credential_update_ts: float | None = None
     server_url: str
 
     # init_server flag
@@ -142,7 +141,7 @@ class ServerState:
             return False
         
     @classmethod
-    def _get_config_port(cls) -> Optional[int]:
+    def _get_config_port(cls) -> int | None:
         """Get and validate port from config.
         
         Returns config port if valid and available; None if auto or invalid.

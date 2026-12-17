@@ -1,6 +1,5 @@
 """Configuration loading, validation, and backup management."""
 
-from typing import Optional
 from .utils import helper, logger
 from .utils.style_manager import Style, Color, TextStyle
 from .state import FileState
@@ -115,7 +114,7 @@ def check_config(CONFIG: dict) -> None:
         )
 
 
-def load_config(config_path) -> Optional[dict]:
+def load_config(config_path) -> dict | None:
     """Load, normalize, and validate configuration file.
     
     Args:

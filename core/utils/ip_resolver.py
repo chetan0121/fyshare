@@ -2,7 +2,7 @@ import os
 import socket
 import subprocess
 import re
-from typing import Final, Optional
+from typing import Final
 from . import style_manager as S
 from . import helper
 
@@ -108,7 +108,7 @@ class _IPManager:
 def _parse_ip_output(output: str) -> str:
     """Parse output of 'ip addr show' command"""
 
-    current_iface: Optional[str] = None
+    current_iface: str | None = None
     ip_manager = _IPManager(priority_prefixes)
     
     for line in output.split('\n'):
@@ -138,7 +138,7 @@ def _parse_ip_output(output: str) -> str:
 def _parse_ifconfig_output(output: str) -> str:
     """Parse output of 'ifconfig' command"""
     
-    current_iface: Optional[str] = None
+    current_iface: str | None = None
     ip_manager = _IPManager(priority_prefixes)
     
     for line in output.split('\n'):

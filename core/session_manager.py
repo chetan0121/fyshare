@@ -2,7 +2,6 @@
 
 import time
 import threading
-from typing import Optional
 
 from .utils import logger
 from .state import FileState
@@ -77,7 +76,7 @@ class SessionManager:
             if token in self.sessions:
                 del self.sessions[token]
 
-    def get_session(self, token: str) -> Optional[dict]:
+    def get_session(self, token: str) -> dict | None:
         """Retrieve session data by token (creates a copy).
         
         Thread-safe retrieval that returns a copy of the session dict

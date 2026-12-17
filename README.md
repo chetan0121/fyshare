@@ -6,7 +6,7 @@ Perfect for sharing files offline over your trusted local area network, no inter
 
 Designed for simplicity and usability.
 
-Minimum required version: **Python 3.9+**
+Minimum required version: **Python 3.10+**
 
 ---
 
@@ -33,7 +33,7 @@ Minimum required version: **Python 3.9+**
 
 - Host and receiver must be on the same LAN.
 - A browser on receiver device.
-- Python 3.9+ on host.
+- Python 3.10+ on host.
 
 Check Python version:
 
@@ -87,7 +87,7 @@ py --version
 ### Android (via Termux)
 Steps to host a file-sharing server from an Android device using Termux.
 
-**Note:** You can use any other app that can run Python 3.9+.
+**Note:** You can use any other app that can run Python 3.10+.
 
 1. **Install Termux:**  
     Download Termux from Play Store or F-Droid.  
