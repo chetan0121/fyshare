@@ -30,5 +30,5 @@ tmp/
 Thumbs.db
 
 # IDE (optional, remove if you don't use them)
-.vscode/
+# .vscode/
 .idea/
