@@ -37,9 +37,7 @@ jobs:
           cache-dependency-path: .github/workflows/release-linux-x64.yaml
 
       - name: Install PyInstaller
-        run: |
-          python -m pip install --upgrade pip
-          pip install pyinstaller==6.21
+        run: pip install pyinstaller==6.21
 
       - name: Log release context
         run: |
